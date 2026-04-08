@@ -5,7 +5,9 @@ import { ChatMessage } from './components/ChatMessage';
 import { ChatInput } from './components/ChatInput';
 import { ConversationSidebar } from './components/ConversationSidebar';
 
-const API_BASE = 'http://172.237.157.11:8000/api/v1';
+const API_BASE = import.meta.env.PROD
+  ? '/api/v1'
+  : 'http://172.237.157.11:8000/api/v1';
 
 export interface Source {
   source_id: string;
