@@ -148,15 +148,20 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
 
             {sourcesOpen && (
               <div className="divide-y divide-border-ghost">
-                {message.sources.map((src, i) => (
-                  <div key={i} className="px-4 py-3 space-y-1 bg-surface-lowest">
-                    <div className="flex items-center justify-between">
-                      <span className="text-ink-muted font-medium">{src.title}</span>
-                      <span className="text-ink-muted/60">{(src.score * 100).toFixed(0)}% match</span>
+                {message.sources.map((src, i) => {
+                  // strip "Section: ... Content Type: ... " prefix noise
+                  const cleanSnippet = src.snippet
+                    .replace(/^Section:.*?Content Type:.*?(?=[A-Z])/s, '')
+                    .trim();
+                  return (
+                    <div key={i} className="px-4 py-3 bg-surface-lowest">
+                      <div className="flex items-start mb-1.5">
+                        <span className="text-ink font-semibold leading-tight">{src.title}</span>
+                      </div>
+                      <p className="text-ink/60 leading-relaxed line-clamp-3 text-[11px]">{cleanSnippet}</p>
                     </div>
-                    <p className="text-ink/70 leading-relaxed line-clamp-3">{src.snippet}</p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
